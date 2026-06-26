@@ -1,0 +1,370 @@
+# Local AI Setup
+
+> Mi entorno de IA local para desarrollo en macOS (Apple Silicon)
+
+---
+
+# Hardware
+
+* MacBook Pro M5 Max
+* 36 GB RAM unificada
+* macOS
+
+---
+
+# Objetivos
+
+* Ejecutar modelos locales para el 90% del trabajo diario.
+* Reservar ChatGPT/Claude para problemas realmente complejos.
+* Poder cambiar de modelo según la tarea en menos de 30 segundos.
+
+---
+
+# Stack
+
+```
+VS Code
+    │
+Continue / Cline
+    │
+Ollama
+    │
+Open WebUI
+```
+
+Opcional:
+
+```
+MLX
+```
+
+para obtener el mejor rendimiento posible en Apple Silicon.
+
+---
+
+# Modelos instalados
+
+## Coding
+
+### qwen3-coder:30b
+
+Uso:
+
+* Programación diaria
+* Refactors
+* Tests
+* SQL
+* Docker
+* Kubernetes
+* APIs
+
+Es el modelo por defecto.
+
+---
+
+### deepseek-coder
+
+Uso:
+
+* Segunda opinión
+* Bugs difíciles
+* Arquitecturas
+* Refactors grandes
+
+---
+
+## General
+
+### qwen3:32b
+
+Uso:
+
+* Documentación
+* Emails
+* Brainstorming
+* Resúmenes
+* Traducciones
+
+---
+
+## Fast
+
+### qwen3:8b
+
+Uso:
+
+* Preguntas rápidas
+* Scripts pequeños
+* Bash
+* Git
+* Regex
+
+---
+
+# Descargar modelos
+
+```
+ollama pull qwen3-coder:30b
+
+ollama pull deepseek-coder
+
+ollama pull qwen3:32b
+
+ollama pull qwen3:8b
+```
+
+---
+
+# Ver modelos
+
+```
+ollama list
+```
+
+Ejemplo
+
+```
+NAME
+
+qwen3-coder:30b
+deepseek-coder
+qwen3:32b
+qwen3:8b
+```
+
+---
+
+# Cambiar de modelo
+
+## Desde CLI
+
+```
+ollama run qwen3-coder:30b
+```
+
+Luego:
+
+```
+/bye
+```
+
+y ejecutar:
+
+```
+ollama run qwen3:32b
+```
+
+---
+
+## Desde Open WebUI
+
+Simplemente elegir el modelo desde el selector superior.
+
+No hace falta reiniciar nada.
+
+---
+
+## Desde Continue
+
+Crear distintos perfiles.
+
+Ejemplo:
+
+Developer
+
+```
+model: qwen3-coder:30b
+```
+
+Architecture
+
+```
+model: deepseek-coder
+```
+
+General
+
+```
+model: qwen3:32b
+```
+
+Fast
+
+```
+model: qwen3:8b
+```
+
+Cambiar el perfil cambia automáticamente el modelo.
+
+---
+
+# Cuándo usar cada uno
+
+## qwen3-coder
+
+* Crear features
+* Refactors
+* Unit tests
+* Backend
+* Frontend
+
+Es el modelo principal.
+
+---
+
+## deepseek-coder
+
+Cuando el primer modelo no convence.
+
+Ideal para:
+
+* bugs
+* optimización
+* diseño
+
+Siempre vale la pena pedir una segunda opinión.
+
+---
+
+## qwen3 32B
+
+No usar para programar salvo consultas simples.
+
+Ideal para:
+
+* README
+* documentación
+* brainstorming
+* RFC
+* diagramas
+* decisiones técnicas
+
+---
+
+## qwen3 8B
+
+Cuando necesito velocidad.
+
+Ejemplos:
+
+* git
+* bash
+* docker
+* yaml
+* terraform
+* regex
+
+---
+
+# Flujo recomendado
+
+```
+Idea
+
+↓
+
+Qwen3-Coder
+
+↓
+
+Implementación
+
+↓
+
+DeepSeek
+
+↓
+
+Review
+
+↓
+
+Commit
+```
+
+---
+
+# Si un modelo se equivoca
+
+No insistir demasiado.
+
+Cambiar de modelo.
+
+Muchas veces un segundo modelo resuelve el problema inmediatamente.
+
+---
+
+# Estrategia diaria
+
+80%
+
+```
+Qwen3-Coder
+```
+
+15%
+
+```
+DeepSeek
+```
+
+5%
+
+```
+ChatGPT o Claude
+```
+
+---
+
+# Alias útiles
+
+Agregar al ~/.zshrc
+
+```
+alias ai-code="ollama run qwen3-coder:30b"
+
+alias ai-fast="ollama run qwen3:8b"
+
+alias ai-general="ollama run qwen3:32b"
+
+alias ai-review="ollama run deepseek-coder"
+
+alias ai-list="ollama list"
+
+alias ai-stop="ollama stop"
+```
+
+Luego:
+
+```
+ai-code
+
+ai-general
+
+ai-fast
+
+ai-review
+```
+
+---
+
+# Actualizar modelos
+
+```
+ollama pull qwen3-coder:30b
+
+ollama pull deepseek-coder
+
+ollama pull qwen3:32b
+```
+
+Ollama descargará únicamente los cambios necesarios.
+
+---
+
+# Filosofía
+
+* Modelo rápido para tareas rápidas.
+* Modelo grande para código.
+* Modelo distinto para validar decisiones.
+* Modelo cloud únicamente cuando aporte un beneficio claro.
